@@ -1,0 +1,19 @@
+# VCS
+.git
+
+# IDE
+.idea
+*.iml
+
+# Build output
+target/
+ProjectA/target/
+ProjectB/target/
+
+# Maven wrapper cache
+.mvn/
+ProjectA/.mvn/
+ProjectB/.mvn/
+
+# Misc
+.DS_Store

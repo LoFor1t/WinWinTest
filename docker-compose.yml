@@ -1,0 +1,59 @@
+services:
+  data-api:
+    build:
+      context: ./ProjectB
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+    environment:
+      INTERNAL_TOKEN: ybxioMqKYyKlykrqbGM1nBKVf-EktxV2wPeVn9UUlho
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: projecta
+      DB_USER: projecta
+      DB_PASSWORD: projecta
+    ports:
+      - "8081:8080"
+
+  auth-api:
+    build:
+      context: ./ProjectA
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+      - data-api
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: projecta
+      DB_USER: projecta
+      DB_PASSWORD: projecta
+      JWT_SECRET_KEY: 917b80cc15983e5440e9a8778e0d9011ac0219fb2f7c14fc82de3b57082902238820cfcaae3844d34af41f9378f19157667cc4b9b74867fa1fb7f39e5d0f8a6e036b2746428f32ad52e267469045d2239a6a0712b18bc017a8edbe38cef0bc05d7916beced2bda030c0a8f3c60bce4b92be989da3099e4157adc817ab1b22706d40cf5de059053b3bdbc0d463f57e7b1a08bc6b84f153f5e0fdf7e7d5bcde09d84146a597c515feb04a5a97d3c70810116c5c0dfc2669e411863396e68bac78227429d81dd09191671c33ca783047fee4980d192ab1fb08685d848d77eb372338c75ac1b9b6a6b08670dc1dad86fdd38ca82c5e99e7983498731ffdd495ae44d
+      TRANSFORM_BASE_URL: http://data-api:8080
+      TRANSFORM_INTERNAL_TOKEN: ybxioMqKYyKlykrqbGM1nBKVf-EktxV2wPeVn9UUlho
+    ports:
+      - "8080:8080"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: projecta
+      POSTGRES_USER: projecta
+      POSTGRES_PASSWORD: projecta
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./ProjectA/sql:/docker-entrypoint-initdb.d/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+    driver: local
