@@ -1,0 +1,110 @@
+openapi: 3.0.3
+info:
+  title: ProjectA API
+  version: 1.0.0
+  description: API contract for authentication operations.
+servers:
+  - url: /
+paths:
+  /api/auth/register:
+    post:
+      summary: Register a new user.
+      tags:
+        - Auth
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '201':
+          description: User registered successfully.
+  /api/auth/login:
+    post:
+      summary: Authenticate user and return access token.
+      tags:
+        - Auth
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+      responses:
+        '200':
+          description: Authentication succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+  /api/process:
+    post:
+      summary: Process the provided text payload.
+      tags:
+        - Process
+      operationId: processText
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcessRequest'
+      responses:
+        '200':
+          description: Request accepted for processing.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProcessResponse'
+        '401':
+          description: Authorization credentials are missing or invalid.
+components:
+  schemas:
+    AuthRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address used to sign in.
+        password:
+          type: string
+          minLength: 8
+          description: Password chosen by the user.
+    LoginResponse:
+      type: object
+      required:
+        - token
+      properties:
+        token:
+          type: string
+          description: JWT token issued on successful login.
+    ProcessRequest:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          description: Free-form text to be processed by the service.
+    ProcessResponse:
+      type: object
+      required:
+        - processedText
+      properties:
+        processedText:
+          type: string
+          description: Text after processing
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

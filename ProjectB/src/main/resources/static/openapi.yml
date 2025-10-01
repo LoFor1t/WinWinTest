@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: ProjectA API
+  version: 1.0.0
+  description: API contract for authentication operations.
+servers:
+  - url: /
+security:
+  - InternalTokenAuth: []
+paths:
+  /api/transorm:
+    post:
+      summary: Transform the provided text payload.
+      tags:
+        - Transform
+      operationId: transformText
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransformRequest'
+      responses:
+        '200':
+          description: Request accepted for transforming.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransformResponse'
+components:
+  securitySchemes:
+    InternalTokenAuth:
+      type: apiKey
+      in: header
+      name: X-Internal-Token
+  schemas:
+    TransformRequest:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          description: Free-form text to be transform by the service.
+    TransformResponse:
+      type: object
+      required:
+        - transformedText
+      properties:
+        transformedText:
+          type: string
+          description: Text after transforming.

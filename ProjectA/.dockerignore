@@ -1,0 +1,17 @@
+# VCS
+.git
+
+# IDE
+.idea
+*.iml
+
+# Build output
+target/
+.mvn/
+
+# Scripts not needed in image
+mvnw
+mvnw.cmd
+HELP.md
+
+.env
