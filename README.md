@@ -11,7 +11,7 @@ This workspace runs two Spring Boot services (ProjectA and ProjectB) plus a Post
     && killall Docker || true \
     && open -a Docker
   ```
-  This adds `/Library/Programming` to Docker Desktop’s file-sharing list so Postgres can mount the init script. (Reopen Docker Desktop if it restarts.)
+  This adds path to init.sql to Docker Desktop’s file-sharing list so Postgres can mount the init script. (Reopen Docker Desktop if it restarts.)
 
 ## Run Example
 
